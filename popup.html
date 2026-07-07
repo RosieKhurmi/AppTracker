@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AppTracker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card" aria-label="AppTracker popup">
+        <div class="header">
+          <h1 class="title">AppTracker</h1>
+          <p class="subtitle">Track apps with local settings.</p>
+          <div class="tab-bar" role="tablist" aria-label="AppTracker sections">
+            <button id="form-tab-btn" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="form-panel">Form</button>
+            <button id="settings-tab-btn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="settings-panel">Settings</button>
+          </div>
+        </div>
+
+        <section id="form-panel" class="panel active" role="tabpanel" aria-labelledby="form-tab-btn">
+          <form id="job-form" class="section" autocomplete="off">
+            <div class="field-grid">
+              <div class="field">
+                <label for="role">Role</label>
+                <input id="role" type="text" placeholder="e.g. Frontend Engineer" autocomplete="off" spellcheck="false" />
+              </div>
+
+              <div class="field">
+                <label for="company">Company</label>
+                <input id="company" type="text" placeholder="e.g. Acme Inc." autocomplete="off" spellcheck="false" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="job-notes">Job notes</label>
+              <textarea id="job-notes" placeholder="Add any notes you want to keep with the job application." spellcheck="false"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="job-link">Job posting link</label>
+              <input id="job-link" type="url" placeholder="Paste the job posting URL" autocomplete="off" spellcheck="false" />
+            </div>
+
+            <div class="button-row">
+              <button id="submit-job-btn" class="primary-btn" type="submit">Save to Sheet</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="settings-panel" class="panel" role="tabpanel" aria-labelledby="settings-tab-btn" hidden>
+          <form class="section" autocomplete="off">
+            <h2>Settings</h2>
+
+            <div class="field">
+              <label for="gemini-key">Google AI Studio Key</label>
+              <input id="gemini-key" type="password" placeholder="Enter Gemini API key" autocomplete="off" spellcheck="false" />
+            </div>
+
+            <div class="field">
+              <label for="sheets-url">Google Apps Script Web App URL</label>
+              <input id="sheets-url" type="text" placeholder="Enter Apps Script URL" autocomplete="off" spellcheck="false" />
+            </div>
+
+            <div class="button-row">
+              <button id="save-settings-btn" class="primary-btn" type="button">Save Settings</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

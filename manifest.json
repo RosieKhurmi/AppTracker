@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "AppTracker",
+  "version": "0.1.0",
+  "description": "Local Chrome extension for tracking job applications and related data.",
+  "action": {
+    "default_title": "AppTracker"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
