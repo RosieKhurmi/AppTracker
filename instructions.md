@@ -28,6 +28,8 @@ Follow these steps to start using AppTracker.
 ## 3. Set Up Apps Script
 
 1. Open the spreadsheet.
+2. Get the spreadsheet ID from the URL in your browser. It is the long string between `/d/` and `/edit`.
+  - Example: in `https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit#gid=0`, the spreadsheet ID is `SPREADSHEET_ID`.
 2. Go to `Extensions > Apps Script`.
 3. Paste the following script into `Code.gs`.
 
@@ -47,7 +49,7 @@ function doPost(e) {
   const data = JSON.parse(e.postData.contents);
   Logger.log("Parsed data: " + JSON.stringify(data));
 
-  const ss = SpreadsheetApp.openById("1uFUJooJvtct4VIPjEGcqLSM1tI5FqX7cFrMzPEyeIxc");
+  const ss = SpreadsheetApp.openById("YOUR_SPREADSHEET_ID");
   Logger.log("Spreadsheet opened");
 
   const sheet = ss.getSheetByName("Application");
@@ -80,7 +82,7 @@ function doPost(e) {
 }
 ```
 
-4. Replace the spreadsheet ID with your real sheet ID if needed.
+4. Replace `YOUR_SPREADSHEET_ID` with the ID from the spreadsheet URL.
 5. Save the script.
 
 ## 4. Deploy the Apps Script Web App
